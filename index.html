@@ -15,7 +15,7 @@
 <style>
 :root{--bg:#0D0F14;--card:#161922;--line:#262a35;--txt:#F4F4F5;--mute:#A1A1AA;--y:#FFC62B}
 *{box-sizing:border-box}
-body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:680px;margin:0 auto;padding:0 20px;position:relative}
 header{padding:28px 0 0;display:flex;align-items:center;gap:12px}
 header svg{width:44px;height:44px}
@@ -35,7 +35,7 @@ section{padding:36px 0;border-top:1px solid var(--line)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 12px}
 .card b{display:block;font-size:17px;margin-bottom:4px}
 .card p{margin:0;color:#c9c9cf}
-.prio{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+.prio{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:14px}
 .prio .t{color:var(--y);font-weight:700}
 .steps{counter-reset:s;padding:0;margin:0;list-style:none}
 .steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
@@ -92,6 +92,7 @@ header{position:absolute;top:0;left:20px;z-index:3}
 .sticky.on{transform:none}
 .sticky .btn{display:block;text-align:center;padding:14px}
 footer{padding-bottom:110px}
+h1,h2{font-weight:800}
 </style>
 </head>
 <body>
@@ -191,7 +192,7 @@ footer{padding-bottom:110px}
 <button class="skip" id="skip">Passer</button>
 <div class="hero-txt">
 <div class="lines">
-<h1 class="on">Trop de choses <em>dans la tête</em>&nbsp;?</h1>
+<h1 class="on">Tu as tout <em>dans la tête</em>&nbsp;?</h1>
 <h1>Le pro, le perso, l'admin. <em>Sans ordre.</em></h1>
 <h1>Avec Claude, ton <em>deuxième cerveau.</em></h1>
 <h1>Du flou… <em>au concret.</em></h1>
@@ -213,13 +214,13 @@ footer{padding-bottom:110px}
 <div class="me">Réponds au mail du plombier.</div>
 <div class="ai">Ta réponse est prête. Je te laisse la relire avant de l'envoyer.</div>
 <div class="me">Je fais quoi en premier cette semaine&nbsp;?</div>
-<div class="ai"><span class="t">Tes 3 priorités :</span><br>1. Envoyer le dossier mutuelle<br>2. Réserver l'anniversaire<br>3. Avancer ton projet</div>
+<div class="ai"><span class="t">C'est noté. Ta semaine :</span><br>1. Envoyer le dossier mutuelle<br>2. Réserver l'anniversaire<br>3. Avancer ton projet</div>
 </div>
 <p class="key">Tout est rangé dans des dossiers clairs, sur ton ordinateur.<br><b>Tu cherches quelque chose&nbsp;? Tu demandes.</b></p>
 </section>
 
 <section class="rv">
-<h2>Je viens te l'installer.</h2>
+<h2>Un simplificateur de vie, <em style="font-style:normal;color:var(--y)">installé pour toi.</em></h2>
 <p class="price">147 € <small>une seule fois</small></p>
 <p class="inc">Installation et prise en main avec moi · tes fiches en mots simples · un point ensemble après une semaine.</p>
 <p class="note">Il faut un ordinateur (Mac ou PC) et un abonnement Claude Pro, environ 20 € par mois.</p>
