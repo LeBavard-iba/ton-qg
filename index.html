@@ -308,7 +308,7 @@ document.querySelectorAll('.thoughts').forEach(el=>io2.observe(el));
 })();
 // code promo : le code n'est jamais écrit en clair, seulement son empreinte
 (async function(){
-const CODES={'a09a4251c42f26bd737780856af6fa5c57822c2078c02e14b931589badb9e8fd':{prix:'0 €',libelle:'installation offerte (code testeur)'}};
+const CODES={'a09a4251c42f26bd737780856af6fa5c57822c2078c02e14b931589badb9e8fd':{prix:'0 €',libelle:'installation offerte (code testeur)',gratuit:true},'68f5430619bae05128603a5375b435f9717f490fdda7b6163c8f87732c3cf4a8':{prix:'47 €',libelle:'tarif ami, une seule fois'}};
 const f=document.getElementById('promo'),inp=document.getElementById('promoIn'),msg=document.getElementById('promoMsg');
 async function h(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function apply(raw){const code=(raw||'').trim().toUpperCase();if(!code)return;const c=CODES[await h(code)];
@@ -316,7 +316,7 @@ async function apply(raw){const code=(raw||'').trim().toUpperCase();if(!code)ret
  const url='https://cal.com/lesconseilsdubavard/installation-ton-qg-'+code.toLowerCase();
  document.querySelectorAll('a.btn[href*="cal.com"]').forEach(a=>{a.href=url;a.textContent=a.textContent.replace('147 €',c.prix)});
  const pr=document.querySelector('.price');if(pr)pr.innerHTML='<s>147 €</s>'+c.prix+' <small>'+c.libelle+'</small>';
- document.querySelectorAll('.sub').forEach(e=>{e.textContent=e.textContent.replace(/147 €/,c.prix).replace(/ · paiement par virement à la prise de rendez-vous/,'').replace(/, et tu règles par virement pour le confirmer\. Tu reçois ta facture\./,'. Rien à payer avec ton code.')});
+ document.querySelectorAll('.sub').forEach(e=>{e.textContent=e.textContent.replace(/147 €/,c.prix);if(c.gratuit)e.textContent=e.textContent.replace(/ · paiement par virement à la prise de rendez-vous/,'').replace(/, et tu règles par virement pour le confirmer\. Tu reçois ta facture\./,'. Rien à payer avec ton code.')});
  inp.value=code;msg.style.color='var(--y)';msg.textContent='Code appliqué : '+c.prix+'.'}
 f.addEventListener('submit',e=>{e.preventDefault();apply(inp.value)});
 const q=new URLSearchParams(location.search).get('code');if(q)apply(q);
