@@ -98,6 +98,10 @@ header{position:absolute;top:0;left:20px;z-index:3}
 .sticky .btn{display:block;text-align:center;padding:14px}
 footer{padding-bottom:110px}
 h1,h2{font-weight:800}
+.film{display:flex;justify-content:center}
+.film-box{position:relative;width:min(100%,300px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
+.film-box video{width:100%;height:100%;display:block;object-fit:cover}
+.film-btn{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(13,15,20,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -136,6 +140,15 @@ h1,h2{font-weight:800}
 <div class="ai">Message au cabinet prêt, pour vendredi 9 h. Et en novembre, il t'a dit de garder tes factures de matériel : elles sont dans <b>Travail&nbsp;›&nbsp;Factures&nbsp;2026</b>.</div>
 </div>
 <p class="key">Une IA classique répond à tes questions.<br><b>Ton QG connaît ta vie, et il s'en occupe avec toi.</b></p>
+</section>
+
+<section class="film rv" aria-label="Le film Ton QG">
+<div class="film-box">
+<video id="film" muted playsinline loop preload="none" poster="videos/ton-qg-film-poster.jpg" width="720" height="1280">
+<source src="videos/ton-qg-film-web.mp4" type="video/mp4">
+</video>
+<button class="film-btn" id="filmBtn" type="button" aria-label="Lancer le film">▶</button>
+</div>
 </section>
 
 <section class="rv">
@@ -235,6 +248,15 @@ async function apply(raw){const code=(raw||'').trim().toUpperCase();if(!code)ret
 f.addEventListener('submit',e=>{e.preventDefault();apply(inp.value)});
 const q=new URLSearchParams(location.search).get('code');if(q)apply(q);
 })();
+</script>
+<script>
+// Film : démarre sans le son quand il est visible, s'arrête quand on s'en éloigne ; bouton lecture / pause
+(function(){const v=document.getElementById('film'),b=document.getElementById('filmBtn');if(!v)return;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let userPaused=false;
+const ui=()=>{const p=!v.paused;b.textContent=p?'❚❚':'▶';b.setAttribute('aria-label',p?'Mettre le film en pause':'Lancer le film')};
+v.addEventListener('play',ui);v.addEventListener('pause',ui);
+const toggle=()=>{if(v.paused){userPaused=false;v.play()}else{userPaused=true;v.pause()}};b.onclick=toggle;v.onclick=toggle;
+if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!userPaused)v.play().catch(()=>{})}else if(!v.paused)v.pause()}),{threshold:.5}).observe(v)}})();
 </script>
 </body>
 </html>
