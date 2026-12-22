@@ -78,7 +78,7 @@ header{position:absolute;top:0;left:20px;z-index:3}
 .prio.in .l{opacity:1}
 .price{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv:not(.in) .price{transform:scale(.6)}
-@media (prefers-reduced-motion:reduce){.rv,.lines h1,.hero .lead,.hero .btn,.hero .sub,.thoughts span{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+@media (prefers-reduced-motion:reduce){.lines h1:not(.on){display:none!important}.rv,.lines h1,.hero .lead,.hero .btn,.hero .sub,.thoughts span{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 
 .intro{font-size:18px;color:#d4d4d8;margin:0 0 20px}
 .chat{display:flex;flex-direction:column;gap:10px;margin:0 0 22px}
@@ -118,9 +118,7 @@ h1,h2{font-weight:800}
 <div class="hero-txt">
 <div class="lines">
 <h1 class="on">Tu as tout <em>dans la tête</em>&nbsp;?</h1>
-<h1>Le pro, le perso, l'admin. <em>Désordonnés.</em></h1>
-<h1>Avec ton QG sur Claude, <em>ta tête se libère.</em></h1>
-<h1>Du flou… <em>au concret.</em></h1>
+<h1>Avec Ton QG, <em>ta tête se libère.</em></h1>
 </div>
 <p class="lead"><b style="color:#fff">Tu parles à Claude. Il s'occupe du reste.</b><br>Tes mails, ton agenda, tes papiers, tes projets : tout se gère au même endroit, et tout se retrouve d'une simple question.</p>
 <a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a>
@@ -185,16 +183,16 @@ const N=Math.round(Math.min(150,Math.max(80,innerWidth/6)));
 const nodes=[...Array(N)].map((_,i)=>{const h=HUBS[i%4],a=rnd(0,6.28),r=Math.pow(Math.random(),.7)*.2;
  return{x:rnd(0,1),y:rnd(0,.75),vx:rnd(-.0004,.0004),vy:rnd(-.0003,.0003),tx:h[0]+Math.cos(a)*r,ty:h[1]+Math.sin(a)*r*.9,s:rnd(1,2.6),hub:i<4,c:i%4,y2:Math.random()<.18}});
 nodes.slice(0,4).forEach((n,i)=>{n.tx=HUBS[i][0];n.ty=HUBS[i][1];n.s=5});
-let t0=performance.now(),phase=0,ended=false;
-const T=[0,1300,2600,3800,5400]; // flou -> liens -> tête libérée -> concret (entrée raccourcie le 22/12)
+let t0=performance.now(),phase=0,ended=false,shown=0;
+const T=[0,1200,2400,4000,5600]; // 2 phrases (question 0-2 s, réponse 2-4 s), puis promesse et bouton à 4 s
 function show(i){H1.forEach((h,k)=>h.classList.toggle('on',k===i))}
-function finish(){ended=true;show(3);hero.classList.add('linked','done');document.getElementById('skip').style.display='none'}
+function finish(){ended=true;show(1);hero.classList.add('linked','done');document.getElementById('skip').style.display='none'}
 document.getElementById('skip').onclick=()=>{t0=performance.now()-T[3];finish()};
 if(reduce){t0-=T[3];finish()}
 const ease=x=>x<0?0:x>1?1:x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function frame(now){
  const t=now-t0;
- if(!ended){const p=t<T[1]?0:t<T[2]?1:t<T[3]?2:3;if(p!==phase){phase=p;show(p);if(p>=1)hero.classList.add('linked');if(p===3)finish()}}
+ if(!ended){const p=t<T[1]?0:t<T[2]?1:t<T[3]?2:3;const s=t<2000?0:1;if(s!==shown){shown=s;show(s)}if(p!==phase){phase=p;if(p>=1)hero.classList.add('linked');if(p===3)finish()}}
  const gather=ease((t-T[1]*.9)/(T[2]-T[1])), link=ease((t-T[1])/(T[2]-T[1])), glow=ease((t-T[2])/(T[3]-T[2]));
  const zoom=1+.35*ease((t-T[2])/(T[4]-T[2]));
  ctx.clearRect(0,0,W,Hh);
