@@ -258,5 +258,6 @@ v.addEventListener('play',ui);v.addEventListener('pause',ui);
 const toggle=()=>{if(v.paused){userPaused=false;v.play()}else{userPaused=true;v.pause()}};b.onclick=toggle;v.onclick=toggle;
 if(!reduce&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!userPaused)v.play().catch(()=>{})}else if(!v.paused)v.pause()}),{threshold:.5}).observe(v)}})();
 </script>
+<!-- Compteur de visites sans cookie (Cloudflare Web Analytics) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f0d7ba5c36154b568be7b21887c28fb9"}'></script>
 </body>
 </html>
