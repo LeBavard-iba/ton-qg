@@ -91,6 +91,17 @@ header{position:absolute;top:0;left:20px;z-index:3}
 .key{font-size:18px;color:#d4d4d8;margin:0}
 .key b{color:#fff}
 .inc{color:#d4d4d8;margin:6px 0 16px}
+.formules{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 18px}
+.formule{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;position:relative}
+.formule.top{border:2px solid var(--y)}
+.formule .tag{position:absolute;top:-12px;left:18px;background:var(--y);color:#0D0F14;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px}
+.formule h3{margin:4px 0 6px;font-size:19px}
+.formule .price{font-size:44px}
+.formule ul.ok{margin:12px 0 18px;font-size:15px;flex:1}
+.formule .btn{display:block;text-align:center;font-size:17px;padding:14px 16px}
+.btn.alt{background:transparent;color:var(--y);border:1px solid var(--y)}
+.formule .pour{color:var(--mute);font-size:14px;margin:8px 0 0}
+@media (max-width:640px){.formules{grid-template-columns:1fr;gap:22px}}
 
 @media (max-width:560px){.btn{display:block;text-align:center}.lead{font-size:17px}h2{font-size:24px}}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .4s ease}
@@ -126,7 +137,7 @@ h1,h2{font-weight:800}
 </div>
 <p class="lead"><b style="color:#fff">Tu parles à Claude. Il s'occupe du reste.</b><br>Tes mails, ton agenda, tes papiers, tes projets : tout se gère au même endroit, et tout se retrouve d'une simple question.</p>
 <a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a>
-<p class="sub">147 € · installation faite pour toi · paiement par virement à la prise de rendez-vous</p>
+<p class="sub">147 € · installation faite avec toi · ou 47 € pour l'installer toi-même</p>
 </div>
 </div>
 
@@ -152,24 +163,48 @@ h1,h2{font-weight:800}
 </section>
 
 <section class="rv">
-<h2>Un simplificateur de vie, <em style="font-style:normal;color:var(--y)">installé pour toi.</em></h2>
+<h2>Un simplificateur de vie. <em style="font-style:normal;color:var(--y)">Choisis comment tu le mets en place.</em></h2>
+<div class="formules">
+<div class="formule top">
+<span class="tag">Le plus serein</span>
+<h3>Je l'installe avec toi</h3>
 <p class="price">147 € <small>une seule fois</small></p>
-<p class="inc">Installation et prise en main avec moi · tes fiches en mots simples · un point ensemble après une semaine.</p>
-<p class="note">Il faut un ordinateur (Mac ou PC) et un abonnement Claude Pro, environ 20 € par mois.</p>
-<p class="sub">Tu choisis ton créneau, et tu règles par virement pour le confirmer. Tu reçois ta facture.</p>
-<p style="margin-top:22px"><a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a></p>
+<ul class="ok">
+<li>On l'installe ensemble, en visio. Tu n'as rien à chercher.</li>
+<li>Je te montre comment lui parler, sur tes vrais sujets.</li>
+<li>Tes fiches en mots simples.</li>
+<li>Un point ensemble après une semaine.</li>
+</ul>
+<a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a>
+<p class="pour">Mac ou PC. Tu choisis ton créneau, puis tu règles par carte ou par virement. <a href="https://buy.stripe.com/8x25kF7TQbOb9k53M2dQQ00" style="color:var(--y)">Payer par carte</a></p>
+</div>
+<div class="formule">
+<h3>Tu l'installes toi-même</h3>
+<p class="price">47 € <small>une seule fois</small></p>
+<ul class="ok">
+<li>Le kit Ton QG, prêt à coller dans Claude.</li>
+<li>Les 3 fiches, étape par étape.</li>
+<li>Une adresse pour tes questions.</li>
+<li>Tu bloques&nbsp;? Tu passes à l'installation avec moi, et tes 47 € sont déduits.</li>
+</ul>
+<a class="btn alt" href="https://wa.me/33759661717?text=Bonjour%2C%20je%20veux%20le%20kit%20Ton%20QG%20%C3%A0%2047%20%E2%82%AC.">Je prends le kit</a>
+<p class="pour">Pour Mac. Tu règles par virement, tu reçois le kit dans la journée.</p>
+</div>
+</div>
+<p class="note">Dans les deux cas, il faut un ordinateur et un abonnement Claude Pro, environ 20 € par mois. Tu reçois ta facture.</p>
 <form class="promo" id="promo" autocomplete="off"><input id="promoIn" placeholder="Code promo" aria-label="Code promo" maxlength="20"><button type="submit">Appliquer</button></form>
 <p class="promo-msg" id="promoMsg" aria-live="polite"></p>
 </section>
 
 <section class="rv">
-<details><summary>Je n'y connais rien en IA&nbsp;?</summary><p>C'est fait pour toi. J'installe tout, tu n'as qu'à parler.</p></details>
+<details><summary>Je n'y connais rien en IA&nbsp;?</summary><p>C'est fait pour toi. Prends l'installation avec moi : j'installe tout, tu n'as qu'à parler.</p></details>
+<details><summary>Je prends quelle formule&nbsp;?</summary><p>Tu es à l'aise avec ton Mac et tu aimes faire toi-même&nbsp;: le kit à 47 € te suffit. Tu veux que ça marche dès ce soir, sans te poser de questions&nbsp;: prends l'installation. Et si tu commences seul, tu peux toujours passer à l'installation, tes 47 € sont déduits.</p></details>
 <details><summary>Mes papiers sont en sécurité&nbsp;?</summary><p>Oui. Tes dossiers restent sur ton ordinateur, pas sur un site à part. Claude ne lit que ce que tu lui montres, et on règle ensemble ton compte pour que tes conversations ne servent pas à l'entraîner.</p></details>
 <details><summary>Il agit sans me demander&nbsp;?</summary><p>Il fait ce que tu lui demandes, et rien d'autre. Les informations sensibles (mots de passe, codes, paiements), c'est toi qui les saisis. Et ton QG reste sur ton ordinateur.</p></details>
 </section>
 
 <div class="sticky" id="sticky"><a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous · 147 €</a></div>
-<footer><p>Ton QG, par Le Bavard · 147 € une seule fois</p><p>Ton QG est une marque de Bavard Ventures LLC · <a href="mailto:contact@lesconseilsdubavard.com">contact@lesconseilsdubavard.com</a> · <a href="tel:+33759661717">07 59 66 17 17</a></p><p><a href="https://lesconseilsdubavard.com/cgv.html">Conditions de vente</a> · <a href="https://lesconseilsdubavard.com/remboursement.html">Remboursement</a> · <a href="https://lesconseilsdubavard.com/confidentialite.html">Confidentialité</a> · <a href="https://lesconseilsdubavard.com/mentions-legales.html">Mentions légales</a></p></footer>
+<footer><p>Ton QG, par Le Bavard · à partir de 47 €, une seule fois</p><p>Ton QG est une marque de Bavard Ventures LLC · <a href="mailto:contact@lesconseilsdubavard.com">contact@lesconseilsdubavard.com</a> · <a href="tel:+33759661717">07 59 66 17 17</a></p><p><a href="https://lesconseilsdubavard.com/cgv.html">Conditions de vente</a> · <a href="https://lesconseilsdubavard.com/remboursement.html">Remboursement</a> · <a href="https://lesconseilsdubavard.com/confidentialite.html">Confidentialité</a> · <a href="https://lesconseilsdubavard.com/mentions-legales.html">Mentions légales</a></p></footer>
 </div>
 <script>
 (function(){
