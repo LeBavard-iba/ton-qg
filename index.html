@@ -137,7 +137,7 @@ h1,h2{font-weight:800}
 </div>
 <p class="lead"><b style="color:#fff">Tu parles à Claude. Il s'occupe du reste.</b><br>Tes mails, ton agenda, tes papiers, tes projets : tout se gère au même endroit, et tout se retrouve d'une simple question.</p>
 <a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a>
-<p class="sub">147 € · installation faite avec toi · ou 47 € pour l'installer toi-même</p>
+<p class="sub">147 € · tu choisis ton créneau, tu règles en le validant · ou 47 € pour l'installer toi-même</p>
 </div>
 </div>
 
@@ -176,7 +176,7 @@ h1,h2{font-weight:800}
 <li>Un point ensemble après une semaine.</li>
 </ul>
 <a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a>
-<p class="pour">Mac ou PC. Tu choisis ton créneau, puis tu règles par carte ou par virement. <a href="https://buy.stripe.com/8x25kF7TQbOb9k53M2dQQ00" style="color:var(--y)">Payer par carte</a></p>
+<p class="pour" id="instPour">Mac ou PC. Tu choisis ton créneau et tu règles par carte au moment de le valider. Ton rendez-vous est confirmé tout de suite.</p>
 </div>
 <div class="formule">
 <h3>Tu l'installes toi-même</h3>
@@ -278,7 +278,8 @@ async function apply(raw){const code=(raw||'').trim().toUpperCase();if(!code)ret
  const url='https://cal.com/lesconseilsdubavard/installation-ton-qg-'+code.toLowerCase();
  document.querySelectorAll('a.btn[href*="cal.com"]').forEach(a=>{a.href=url;a.textContent=a.textContent.replace('147 €',c.prix)});
  const pr=document.querySelector('.price');if(pr)pr.innerHTML='<s>147 €</s>'+c.prix+' <small>'+c.libelle+'</small>';
- document.querySelectorAll('.sub').forEach(e=>{e.textContent=e.textContent.replace(/147 €/,c.prix);if(c.gratuit)e.textContent=e.textContent.replace(/ · paiement par virement à la prise de rendez-vous/,'').replace(/, et tu règles par virement pour le confirmer\. Tu reçois ta facture\./,'. Rien à payer avec ton code.')});
+ document.querySelectorAll('.sub').forEach(e=>{e.textContent=e.textContent.replace(/147 €/,c.prix);if(c.gratuit)e.textContent=e.textContent.replace(/, tu règles en le validant/,'')});
+ const ip=document.getElementById('instPour');if(ip&&c.gratuit)ip.textContent='Mac ou PC. Rien à payer avec ton code : tu choisis ton créneau.';
  inp.value=code;msg.style.color='var(--y)';msg.textContent='Code appliqué : '+c.prix+'.'}
 f.addEventListener('submit',e=>{e.preventDefault();apply(inp.value)});
 const q=new URLSearchParams(location.search).get('code');if(q)apply(q);
