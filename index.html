@@ -136,8 +136,8 @@ h1,h2{font-weight:800}
 <h1>Avec Ton QG, <em>ta tête se libère.</em></h1>
 </div>
 <p class="lead"><b style="color:#fff">Tu parles à Claude. Il s'occupe du reste.</b><br>Tes mails, ton agenda, tes papiers, tes projets : tout se gère au même endroit, et tout se retrouve d'une simple question.</p>
-<a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a>
-<p class="sub">147 € · tu choisis ton créneau, tu règles en le validant · ou 47 € pour l'installer toi-même</p>
+<a class="btn inst" href="https://buy.stripe.com/8x25kF7TQbOb9k53M2dQQ00">Je réserve mon installation</a>
+<p class="sub">147 € · tu règles, puis tu choisis ton créneau · ou 47 € pour l'installer toi-même</p>
 </div>
 </div>
 
@@ -175,8 +175,8 @@ h1,h2{font-weight:800}
 <li>Tes fiches en mots simples.</li>
 <li>Un point ensemble après une semaine.</li>
 </ul>
-<a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous</a>
-<p class="pour" id="instPour">Mac ou PC. Tu choisis ton créneau et tu règles par carte au moment de le valider. Ton rendez-vous est confirmé tout de suite.</p>
+<a class="btn inst" href="https://buy.stripe.com/8x25kF7TQbOb9k53M2dQQ00">Je réserve mon installation</a>
+<p class="pour" id="instPour">Mac ou PC. Tu règles par carte, puis tu choisis ton créneau juste après.</p>
 </div>
 <div class="formule">
 <h3>Tu l'installes toi-même</h3>
@@ -203,7 +203,7 @@ h1,h2{font-weight:800}
 <details><summary>Il agit sans me demander&nbsp;?</summary><p>Il fait ce que tu lui demandes, et rien d'autre. Les informations sensibles (mots de passe, codes, paiements), c'est toi qui les saisis. Et ton QG reste sur ton ordinateur.</p></details>
 </section>
 
-<div class="sticky" id="sticky"><a class="btn" href="https://cal.com/lesconseilsdubavard/installation-ton-qg">Prendre rendez-vous · 147 €</a></div>
+<div class="sticky" id="sticky"><a class="btn inst" href="https://buy.stripe.com/8x25kF7TQbOb9k53M2dQQ00">Je réserve mon installation · 147 €</a></div>
 <footer><p>Ton QG, par Le Bavard · à partir de 47 €, une seule fois</p><p>Ton QG est une marque de Bavard Ventures LLC · <a href="mailto:contact@lesconseilsdubavard.com">contact@lesconseilsdubavard.com</a> · <a href="tel:+33759661717">07 59 66 17 17</a></p><p><a href="https://lesconseilsdubavard.com/cgv.html">Conditions de vente</a> · <a href="https://lesconseilsdubavard.com/remboursement.html">Remboursement</a> · <a href="https://lesconseilsdubavard.com/confidentialite.html">Confidentialité</a> · <a href="https://lesconseilsdubavard.com/mentions-legales.html">Mentions légales</a></p></footer>
 </div>
 <script>
@@ -275,10 +275,10 @@ const f=document.getElementById('promo'),inp=document.getElementById('promoIn'),
 async function h(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function apply(raw){const code=(raw||'').trim().toUpperCase();if(!code)return;const c=CODES[await h(code)];
  if(!c){msg.style.color='#F87171';msg.textContent="Ce code n'est pas valable.";return}
- const url='https://cal.com/lesconseilsdubavard/installation-ton-qg-'+code.toLowerCase();
- document.querySelectorAll('a.btn[href*="cal.com"]').forEach(a=>{a.href=url;a.textContent=a.textContent.replace('147 €',c.prix)});
+ const url=c.gratuit?'https://cal.com/lesconseilsdubavard/installation-ton-qg-'+code.toLowerCase():'https://buy.stripe.com/8x25kF7TQbOb9k53M2dQQ00?prefilled_promo_code='+code;
+ document.querySelectorAll('a.btn.inst').forEach(a=>{a.href=url;a.textContent=a.textContent.replace('147 €',c.prix);if(c.gratuit)a.textContent=a.textContent.replace('Je réserve mon installation','Je choisis mon créneau')});
  const pr=document.querySelector('.price');if(pr)pr.innerHTML='<s>147 €</s>'+c.prix+' <small>'+c.libelle+'</small>';
- document.querySelectorAll('.sub').forEach(e=>{e.textContent=e.textContent.replace(/147 €/,c.prix);if(c.gratuit)e.textContent=e.textContent.replace(/, tu règles en le validant/,'')});
+ document.querySelectorAll('.sub').forEach(e=>{e.textContent=e.textContent.replace(/147 €/,c.prix);if(c.gratuit)e.textContent=e.textContent.replace(/ · tu règles, puis tu choisis ton créneau/,' · tu choisis ton créneau')});
  const ip=document.getElementById('instPour');if(ip&&c.gratuit)ip.textContent='Mac ou PC. Rien à payer avec ton code : tu choisis ton créneau.';
  inp.value=code;msg.style.color='var(--y)';msg.textContent='Code appliqué : '+c.prix+'.'}
 f.addEventListener('submit',e=>{e.preventDefault();apply(inp.value)});
